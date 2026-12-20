@@ -2,7 +2,7 @@ name: .NET test shards
 description: Split .NET test classes across parallel jobs by past run time, and get the test filter for this job.
 author: MasonLab
 branding:
-  icon: columns
+  icon: grid
   color: blue
 
 inputs:

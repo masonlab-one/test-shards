@@ -7,6 +7,10 @@ inputs and outputs are the public surface: from 1.0.0 on, breaking them needs a 
 
 ## [Unreleased]
 
+### Fixed
+
+- `action.yml`: the Marketplace branding icon is now `grid`; GitHub does not accept `columns`.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
