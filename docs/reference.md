@@ -1,6 +1,6 @@
 # Reference
 
-_Step 6 of 7 in the [reading order](README.md#reading-order)._
+_Step 7 of 8 in the [reading order](README.md#reading-order)._
 
 Everything the tool and the action accept and produce, in one place.
 
@@ -104,6 +104,6 @@ or a JSON object: `{ "Shop.Tests.Checkout.PaymentTests": 51.4 }`. A name may lea
 ---
 
 <!-- nav -->
-- Previous: [GitLab CI and other CI](flows/gitlab-ci.md)
+- Previous: [Other CI systems](flows/other-ci.md)
 - [Documentation home](README.md)
 - Next: [Troubleshooting and FAQ](troubleshooting.md)

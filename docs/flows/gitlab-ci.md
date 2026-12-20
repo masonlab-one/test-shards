@@ -1,6 +1,6 @@
-# GitLab CI and other CI
+# GitLab CI
 
-_Step 5 of 7 in the [reading order](../README.md#reading-order)._
+_Step 5 of 8 in the [reading order](../README.md#reading-order)._
 
 Any CI that runs N copies of a job and gives each its number can use the tool directly. On GitLab, `parallel: N` sets
 `CI_NODE_INDEX` (from 1) and `CI_NODE_TOTAL`.
@@ -68,13 +68,11 @@ timings:
 
 ## Other CI
 
-Map your CI's job number (1-based) and job count to `--shard` and `--total`. If it counts from 0, add one. Jenkins,
-Azure Pipelines (`System.JobPositionInPhase`, `System.TotalJobsInPhase`), Buildkite (`BUILDKITE_PARALLEL_JOB` from 0)
-and others work the same way.
+Azure Pipelines, CircleCI, Bitbucket Pipelines, Jenkins, Buildkite and TeamCity: see [Other CI systems](other-ci.md).
 
 ---
 
 <!-- nav -->
 - Previous: [GitHub Actions](github-actions.md)
 - [Documentation home](../README.md)
-- Next: [Reference](../reference.md)
+- Next: [Other CI systems](other-ci.md)

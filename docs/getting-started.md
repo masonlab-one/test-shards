@@ -1,6 +1,6 @@
 # Getting started
 
-_Step 1 of 7 in the [reading order](README.md#reading-order)._
+_Step 1 of 8 in the [reading order](README.md#reading-order)._
 
 Start here. This page takes a test suite from one CI job to four balanced ones, and links each step to the page that
 explains it in depth.
@@ -63,7 +63,8 @@ dotnet test --no-build -c Release $ARGS
 
 On GitHub, the action does the install and plan and hands back the filter:
 [GitHub Actions](flows/github-actions.md). On GitLab, `parallel: 4` and the two lines above with `$CI_NODE_INDEX` and
-`$CI_NODE_TOTAL`: [GitLab CI and other CI](flows/gitlab-ci.md).
+`$CI_NODE_TOTAL`: [GitLab CI](flows/gitlab-ci.md). Azure Pipelines, CircleCI, Bitbucket Pipelines, Jenkins,
+Buildkite and TeamCity: [Other CI systems](flows/other-ci.md).
 
 ## 5. Learn timings
 

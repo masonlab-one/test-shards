@@ -1,6 +1,6 @@
 # GitHub Actions
 
-_Step 4 of 7 in the [reading order](../README.md#reading-order)._
+_Step 4 of 8 in the [reading order](../README.md#reading-order)._
 
 The action `masonlab-one/test-shards` installs the tool, prints the plan in a collapsed log group and sets the filter
 as step outputs. It is a composite action that runs on Linux, macOS and Windows runners with .NET 10 or later.
@@ -113,4 +113,4 @@ See the [Reference](../reference.md#github-action). Pin a tool version with `ver
 <!-- nav -->
 - Previous: [Learn timings](learn-timings.md)
 - [Documentation home](../README.md)
-- Next: [GitLab CI and other CI](gitlab-ci.md)
+- Next: [GitLab CI](gitlab-ci.md)

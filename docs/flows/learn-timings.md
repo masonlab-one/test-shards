@@ -1,6 +1,6 @@
 # Learn timings
 
-_Step 3 of 7 in the [reading order](../README.md#reading-order)._
+_Step 3 of 8 in the [reading order](../README.md#reading-order)._
 
 `test-shards learn` adds up test durations per class from test reports and writes a timings file for `plan`.
 

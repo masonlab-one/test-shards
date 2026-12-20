@@ -1,6 +1,6 @@
 # Troubleshooting and FAQ
 
-_Step 7 of 7 in the [reading order](README.md#reading-order)._
+_Step 8 of 8 in the [reading order](README.md#reading-order)._
 
 ## A test ran on no shard, or on two
 

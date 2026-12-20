@@ -15,9 +15,10 @@ its flow page; every page ends with links to the previous and next page in this 
 | 2 | [Plan a shard](flows/plan-a-shard.md) | How classes are found, weighed, placed on shards and turned into filters. |
 | 3 | [Learn timings](flows/learn-timings.md) | Seconds per class from JUnit, TRX and xUnit XML reports, and keeping them fresh. |
 | 4 | [GitHub Actions](flows/github-actions.md) | The action, a matrix, both test platforms, and a job that refreshes timings. |
-| 5 | [GitLab CI and other CI](flows/gitlab-ci.md) | `parallel:` with `CI_NODE_INDEX`, and any CI with a job index. |
-| 6 | [Reference](reference.md) | Every command, option, output format, file format, action input and output, and exit code. |
-| 7 | [Troubleshooting and FAQ](troubleshooting.md) | Fixes for the problems people hit first, and answers to common questions. |
+| 5 | [GitLab CI](flows/gitlab-ci.md) | `parallel:` with `CI_NODE_INDEX` and `CI_NODE_TOTAL`, and a timings job. |
+| 6 | [Other CI systems](flows/other-ci.md) | Azure Pipelines, CircleCI, Bitbucket Pipelines, Jenkins, Buildkite and TeamCity. |
+| 7 | [Reference](reference.md) | Every command, option, output format, file format, action input and output, and exit code. |
+| 8 | [Troubleshooting and FAQ](troubleshooting.md) | Fixes for the problems people hit first, and answers to common questions. |
 
 ## Terms
 

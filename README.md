@@ -9,8 +9,8 @@
 [![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/test-shards/)
 
 Split a .NET test suite across parallel CI jobs **by how long each test class took last time**, and get the test
-filter for each job. A `dotnet` tool plus a GitHub Action; works with GitLab `parallel:` and any CI that gives a job
-its index and the job count.
+filter for each job. A `dotnet` tool plus a GitHub Action, with ready-made pipelines for GitLab CI, Azure Pipelines, CircleCI,
+Bitbucket Pipelines, Jenkins, Buildkite and TeamCity.
 
 ```text
 $ test-shards plan tests/Shop.Tests/bin/Release/net10.0/Shop.Tests.dll --shard 2 --total 4 --timings ci/test-timings.txt
@@ -99,6 +99,12 @@ test:
     reports:
       junit: reports/*.xml
 ```
+
+## Other CI systems
+
+Azure Pipelines, CircleCI, Bitbucket Pipelines, Jenkins, Buildkite and TeamCity each have a complete example
+(split, run, keep reports, learn timings) in
+[Other CI systems](https://github.com/masonlab-one/test-shards/blob/main/docs/flows/other-ci.md).
 
 ## Timings
 

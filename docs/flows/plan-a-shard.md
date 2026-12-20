@@ -1,6 +1,6 @@
 # Plan a shard
 
-_Step 2 of 7 in the [reading order](../README.md#reading-order)._
+_Step 2 of 8 in the [reading order](../README.md#reading-order)._
 
 `test-shards plan` turns test assemblies and timings into the filter for one shard. Every job runs it on its own with
 the same inputs and gets its own part of the same plan.

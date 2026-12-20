@@ -17,6 +17,8 @@ inputs and outputs are the public surface: from 1.0.0 on, breaking them needs a 
 - `--keep-collections` to keep each xUnit collection on one shard; `--seconds-per-test` for classes with no timing.
 - `test-shards learn`: seconds per class from JUnit XML, TRX and xUnit XML reports, as text or JSON, merged with
   `--previous` timings.
+- Ready-made pipelines for GitLab CI, Azure Pipelines, CircleCI, Bitbucket Pipelines, Jenkins, Buildkite and TeamCity in
+  the docs.
 - A composite GitHub Action (`action.yml`) that installs the tool, logs the plan and sets `vstest-filter`,
   `xunit-args`, `classes`, `seconds` and `catch-all` outputs.
 - Targets .NET 10 and 11 (runs on later runtimes too); Source Link, symbol packages, deterministic CI builds, package
