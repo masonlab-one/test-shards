@@ -1,0 +1,4 @@
+<Project>
+  <!-- The end-to-end tests copy this project out of the repository and build it on its own, so it takes nothing from
+       the repository's build files. -->
+</Project>

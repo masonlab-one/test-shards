@@ -1,0 +1,75 @@
+name: dogfood
+# Runs this repository's own tests in three shards through the action in this repository, with the tool packed from
+# this commit, then checks across the shards' reports that no test ran twice, and prints refreshed timings.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: dotnet build -c Release
+      - name: Pack the tool from this commit
+        run: dotnet pack src/MasonLab.TestShards -c Release --no-build -o "$RUNNER_TEMP/packages" -p:Version=0.0.0-ci.${{ github.run_number }}
+      - id: shard
+        uses: ./
+        with:
+          assemblies: tests/MasonLab.TestShards.Tests/bin/Release/net10.0/MasonLab.TestShards.Tests.dll
+          shard: ${{ matrix.shard }}
+          total: 3
+          timings: .github/test-timings.txt
+          version: 0.0.0-ci.${{ github.run_number }}
+          source: ${{ runner.temp }}/packages
+      - name: Test shard ${{ matrix.shard }} (${{ steps.shard.outputs.classes }} classes, about ${{ steps.shard.outputs.seconds }} s)
+        env:
+          XUNIT_ARGS: ${{ steps.shard.outputs.xunit-args }}
+        # global.json selects Microsoft.Testing.Platform, so the xUnit v3 class filters go straight to dotnet test.
+        run: >-
+          dotnet test --no-build -c Release -f net10.0 $XUNIT_ARGS
+          --report-xunit-junit --report-xunit-junit-filename shard-${{ matrix.shard }}.xml --results-directory "$GITHUB_WORKSPACE/reports"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.shard }}
+          path: reports/shard-*.xml
+
+  check:
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: reports-*
+          merge-multiple: true
+          path: reports
+      - name: No test ran on two shards
+        run: |
+          dupes=$(cat reports/shard-*.xml | grep -o '<testcase name="[^"]*"' | sort | uniq -d)
+          if [ -n "$dupes" ]; then echo "::error::Tests ran on more than one shard:"; echo "$dupes"; exit 1; fi
+          echo "$(cat reports/shard-*.xml | grep -o '<testcase ' | wc -l) tests, each on one shard"
+      - name: Refreshed timings
+        run: |
+          dotnet run --project src/MasonLab.TestShards -c Release -f net10.0 -- learn reports/shard-*.xml --previous .github/test-timings.txt -o test-timings.txt
+          cat test-timings.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-timings
+          path: test-timings.txt

@@ -1,0 +1,8 @@
+MasonLab.TestShards
+Copyright (c) 2026 MasonLab
+
+Built on System.CommandLine (https://github.com/dotnet/command-line-api, MIT licence) and MasonLab.CommandLine
+(https://github.com/masonlab-one/commandline, MIT OR Apache-2.0), which are package dependencies and are not included
+in this repository.
+
+The MasonLab name and logo are not licensed under the project's licences.
