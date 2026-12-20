@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <PackageId>MasonLab.TestShards</PackageId>
+    <AssemblyName>test-shards</AssemblyName>
+    <RootNamespace>MasonLab.TestShards</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>test-shards</ToolCommandName>
+    <!-- A CI tool: run on whatever newer runtime the build agent has. -->
+    <RollForward>Major</RollForward>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Messages are English; leave out System.CommandLine's translated resources. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Description>Splits .NET test classes across parallel CI jobs by past run time. Reads test classes and xUnit collections from the built test assembly (no test run needed), balances them with longest-first assignment using timings learned from JUnit, TRX or xUnit XML reports, and prints a dotnet test --filter (VSTest) or xUnit v3 --filter-class arguments (Microsoft.Testing.Platform) per shard. The last shard runs everything the others did not take, so new tests are never skipped and nothing runs twice. Includes a GitHub Action.</Description>
+    <PackageTags>testing;ci;parallel;sharding;split-tests;xunit;vstest;microsoft-testing-platform;github-actions;gitlab-ci;dotnet-tool</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MasonLab.CommandLine" />
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.TestShards.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,113 @@
+name: .NET test shards
+description: Split .NET test classes across parallel jobs by past run time, and get the test filter for this job.
+author: MasonLab
+branding:
+  icon: columns
+  color: blue
+
+inputs:
+  assemblies:
+    description: >-
+      Built test assemblies (.dll) to read test classes from: paths or bash globs (** works), separated by spaces or
+      new lines. Build before this step.
+    required: false
+    default: ''
+  classes:
+    description: A text file of class names ('Namespace.Class [collection]' per line), instead of or besides assemblies.
+    required: false
+    default: ''
+  shard:
+    description: This job's shard number, from 1 to total (for example matrix.shard).
+    required: true
+  total:
+    description: How many shards run in parallel.
+    required: true
+  timings:
+    description: >-
+      Seconds per class ('seconds name' lines or a JSON object, see 'test-shards learn'). A missing file is only a
+      warning: every class then gets the per-test estimate.
+    required: false
+    default: ''
+  seconds-per-test:
+    description: Estimate per test method for a class the timings file doesn't name.
+    required: false
+    default: '0.5'
+  keep-collections:
+    description: Keep each named xUnit collection on one shard instead of spreading its classes.
+    required: false
+    default: 'false'
+  version:
+    description: MasonLab.TestShards version to install. Empty installs the latest release.
+    required: false
+    default: ''
+  source:
+    description: An extra NuGet source (URL or folder) to install the tool from.
+    required: false
+    default: ''
+
+outputs:
+  vstest-filter:
+    description: The value for 'dotnet test --filter' (VSTest).
+    value: ${{ steps.plan.outputs.vstest-filter }}
+  xunit-args:
+    description: >-
+      xUnit v3 arguments for Microsoft.Testing.Platform ('dotnet test' in MTP mode, or the test executable):
+      --filter-class ... or, on the last shard, --filter-not-class ... --ignore-exit-code 8. Pass it unquoted.
+    value: ${{ steps.plan.outputs.xunit-args }}
+  classes:
+    description: Number of classes placed on this shard.
+    value: ${{ steps.plan.outputs.classes }}
+  seconds:
+    description: Expected seconds of the classes placed on this shard.
+    value: ${{ steps.plan.outputs.seconds }}
+  catch-all:
+    description: "'true' on the last shard, which also runs every test the plan did not see."
+    value: ${{ steps.plan.outputs.catch-all }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install test-shards
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        SOURCE: ${{ inputs.source }}
+      run: |
+        args=(tool update MasonLab.TestShards --tool-path "$RUNNER_TEMP/test-shards")
+        if [ -n "$VERSION" ]; then args+=(--version "$VERSION"); fi
+        if [ -n "$SOURCE" ]; then args+=(--add-source "$SOURCE"); fi
+        dotnet "${args[@]}"
+
+    - name: Plan shard ${{ inputs.shard }} of ${{ inputs.total }}
+      id: plan
+      shell: bash
+      env:
+        ASSEMBLIES: ${{ inputs.assemblies }}
+        CLASSES: ${{ inputs.classes }}
+        SHARD: ${{ inputs.shard }}
+        TOTAL: ${{ inputs.total }}
+        TIMINGS: ${{ inputs.timings }}
+        SECONDS_PER_TEST: ${{ inputs.seconds-per-test }}
+        KEEP_COLLECTIONS: ${{ inputs.keep-collections }}
+      run: |
+        args=(plan --shard "$SHARD" --total "$TOTAL" --seconds-per-test "$SECONDS_PER_TEST")
+        found=0
+        # Split the input into patterns first, then expand each one, so a pattern that matches nothing is reported.
+        set -f; patterns=($ASSEMBLIES); set +f
+        shopt -s globstar nullglob
+        for pattern in "${patterns[@]}"; do
+          matches=($pattern)
+          if [ ${#matches[@]} -eq 0 ]; then echo "::error::No file matches '$pattern'. Build the tests before this step."; exit 1; fi
+          args+=("${matches[@]}"); found=$((found + ${#matches[@]}))
+        done
+        if [ -n "$CLASSES" ]; then args+=(--classes "$CLASSES"); fi
+        if [ -n "$TIMINGS" ]; then
+          if [ -f "$TIMINGS" ]; then args+=(--timings "$TIMINGS")
+          else echo "::warning::Timings file '$TIMINGS' not found; estimating every class from its number of tests."; fi
+        fi
+        if [ "$KEEP_COLLECTIONS" = "true" ]; then args+=(--keep-collections); fi
+        tool="$RUNNER_TEMP/test-shards/test-shards"
+        echo "::group::Plan ($found assemblies): shard seconds group class"
+        "$tool" "${args[@]}" --format list
+        echo "::endgroup::"
+        "$tool" "${args[@]}" --format vstest --github-output "$GITHUB_OUTPUT"

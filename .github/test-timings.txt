@@ -1,0 +1,12 @@
+# Seconds per test class of this repository's tests (one .NET 10 run), for the dogfood workflow. Refresh it with
+# test-shards learn <junit reports> --previous .github/test-timings.txt -o .github/test-timings.txt
+22.379 MasonLab.TestShards.Tests.XunitShardingTests
+15.011 MasonLab.TestShards.Tests.VstestShardingTests
+3.208 MasonLab.TestShards.Tests.ClassDiscoveryTests
+0.956 MasonLab.TestShards.Tests.LearnFromReportsTests
+0.714 MasonLab.TestShards.Tests.FileShapeTests
+0.278 MasonLab.TestShards.Tests.ShardPlannerTests
+0.251 MasonLab.TestShards.Tests.CliTests
+0.122 MasonLab.TestShards.Tests.TimingsTests
+0.114 MasonLab.TestShards.Tests.TimingsLearnerTests
+0.038 MasonLab.TestShards.Tests.FilterWriterTests
