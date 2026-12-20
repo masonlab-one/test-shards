@@ -7,6 +7,8 @@ inputs and outputs are the public surface: from 1.0.0 on, breaking them needs a 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
 ### Added
 
 - `test-shards plan`: reads test classes, xUnit collections and test counts from built test assemblies (metadata only,
@@ -24,4 +26,5 @@ inputs and outputs are the public surface: from 1.0.0 on, breaking them needs a 
 - Targets .NET 10 and 11 (runs on later runtimes too); Source Link, symbol packages, deterministic CI builds, package
   README and icon.
 
-[Unreleased]: https://github.com/masonlab-one/test-shards/commits/main
+[Unreleased]: https://github.com/masonlab-one/test-shards/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/masonlab-one/test-shards/releases/tag/v0.1.0
