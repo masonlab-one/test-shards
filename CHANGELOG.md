@@ -10,6 +10,8 @@ own versions and [its own changelog](https://github.com/masonlab-one/test-shards
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
 ### Fixed
 
 - `action.yml`: the Marketplace branding icon is now `grid`; GitHub does not accept `columns`.
@@ -33,5 +35,6 @@ own versions and [its own changelog](https://github.com/masonlab-one/test-shards
 - Targets .NET 10 and 11 (runs on later runtimes too); Source Link, symbol packages, deterministic CI builds, package
   README and icon.
 
-[Unreleased]: https://github.com/masonlab-one/test-shards/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/masonlab-one/test-shards/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/masonlab-one/test-shards/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/masonlab-one/test-shards/releases/tag/v0.1.0
