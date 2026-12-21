@@ -10,6 +10,10 @@ own versions and [its own changelog](https://github.com/masonlab-one/test-shards
 
 ## [Unreleased]
 
+### Fixed
+
+- `action.yml`: the Marketplace branding icon is now `grid`; GitHub does not accept `columns`.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
