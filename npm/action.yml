@@ -1,0 +1,110 @@
+name: JavaScript test shards
+description: Split Vitest, Jest, Playwright or Angular ng test files across parallel jobs by past run time, and get this job's runner arguments.
+author: MasonLab
+branding:
+  icon: grid
+  color: blue
+
+inputs:
+  runner:
+    description: vitest, jest, playwright or angular (ng test). Picks the argument form and the default test file patterns.
+    required: false
+    default: vitest
+  shard:
+    description: This job's shard number, from 1 to total (for example matrix.shard).
+    required: true
+  total:
+    description: How many shards run in parallel.
+    required: true
+  patterns:
+    description: >-
+      Test file globs relative to dir, separated by spaces or new lines. Empty uses the runner's default patterns.
+    required: false
+    default: ''
+  dir:
+    description: The folder to search, relative to working-directory (for Playwright, its testDir).
+    required: false
+    default: ''
+  ignore:
+    description: Globs relative to dir to leave out, separated by spaces or new lines. node_modules is always left out.
+    required: false
+    default: ''
+  timings:
+    description: >-
+      Seconds per file (from 'test-shards learn'), relative to working-directory. A missing file is only a warning:
+      every file then gets the same estimate.
+    required: false
+    default: ''
+  seconds-per-file:
+    description: Estimate for a file with no timing. Empty uses the median of the timed files, or 1 without timings.
+    required: false
+    default: ''
+  working-directory:
+    description: The folder the runner runs in; the paths in the outputs are relative to it.
+    required: false
+    default: '.'
+  version:
+    description: '@masonlab/test-shards version to run. Empty runs the latest release.'
+    required: false
+    default: ''
+  package:
+    description: The package to run, for example a packed .tgz file to test an unreleased build.
+    required: false
+    default: '@masonlab/test-shards'
+
+outputs:
+  args:
+    description: >-
+      The runner arguments for this shard as one shell line, quoted for bash. Pass it through an environment variable
+      and eval, for example: eval "npx vitest run $ARGS".
+    value: ${{ steps.plan.outputs.args }}
+  files:
+    description: The files placed on this shard, one per line.
+    value: ${{ steps.plan.outputs.files }}
+  count:
+    description: Number of files placed on this shard.
+    value: ${{ steps.plan.outputs.count }}
+  seconds:
+    description: Expected seconds of the files placed on this shard.
+    value: ${{ steps.plan.outputs.seconds }}
+  catch-all:
+    description: "'true' on the last shard, which also runs every test file the plan did not see."
+    value: ${{ steps.plan.outputs.catch-all }}
+
+runs:
+  using: composite
+  steps:
+    - name: Plan shard ${{ inputs.shard }} of ${{ inputs.total }}
+      id: plan
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        RUNNER: ${{ inputs.runner }}
+        SHARD: ${{ inputs.shard }}
+        TOTAL: ${{ inputs.total }}
+        PATTERNS: ${{ inputs.patterns }}
+        DIR: ${{ inputs.dir }}
+        IGNORE: ${{ inputs.ignore }}
+        TIMINGS: ${{ inputs.timings }}
+        SECONDS_PER_FILE: ${{ inputs.seconds-per-file }}
+        VERSION: ${{ inputs.version }}
+        PACKAGE: ${{ inputs.package }}
+      run: |
+        spec="$PACKAGE"
+        if [ -n "$VERSION" ]; then spec="$PACKAGE@$VERSION"; fi
+        args=(plan --runner "$RUNNER" --shard "$SHARD" --total "$TOTAL")
+        # The tool expands the globs itself; keep bash from expanding them first.
+        set -f
+        for pattern in $PATTERNS; do args+=("$pattern"); done
+        for glob in $IGNORE; do args+=(--ignore "$glob"); done
+        set +f
+        if [ -n "$DIR" ]; then args+=(--dir "$DIR"); fi
+        if [ -n "$SECONDS_PER_FILE" ]; then args+=(--seconds-per-file "$SECONDS_PER_FILE"); fi
+        if [ -n "$TIMINGS" ]; then
+          if [ -f "$TIMINGS" ]; then args+=(--timings "$TIMINGS")
+          else echo "::warning::Timings file '$TIMINGS' not found; every test file gets the same estimate."; fi
+        fi
+        echo "::group::Plan: shard seconds file"
+        npx --yes --package "$spec" -- test-shards "${args[@]}" --format list
+        echo "::endgroup::"
+        npx --yes --package "$spec" -- test-shards "${args[@]}" --format args --github-output "$GITHUB_OUTPUT"

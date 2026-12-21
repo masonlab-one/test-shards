@@ -5,7 +5,14 @@ All notable changes to this project are recorded here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The command line, its output formats and the action's
 inputs and outputs are the public surface: from 1.0.0 on, breaking them needs a new major version.
 
+This file covers the .NET tool `MasonLab.TestShards` (tags `vX.Y.Z`). The npm package `@masonlab/test-shards` has its
+own versions and [its own changelog](https://github.com/masonlab-one/test-shards/blob/main/npm/CHANGELOG.md).
+
 ## [Unreleased]
+
+### Fixed
+
+- `action.yml`: the Marketplace branding icon is now `grid`; GitHub does not accept `columns`.
 
 ## [0.1.0] - 2026-12-20
 

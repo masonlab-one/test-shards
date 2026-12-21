@@ -1,0 +1,12 @@
+{
+  "test/end-to-end.spec.ts": 21.723,
+  "test/file-shape.spec.ts": 0.166,
+  "test/playwright-shard.spec.ts": 0.107,
+  "test/cli.spec.ts": 0.084,
+  "test/plan-shards.spec.ts": 0.033,
+  "test/timings.spec.ts": 0.02,
+  "test/discover-files.spec.ts": 0.019,
+  "test/learn-timings.spec.ts": 0.016,
+  "test/parse-xml.spec.ts": 0.009,
+  "test/runner-args.spec.ts": 0.006
+}

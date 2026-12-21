@@ -32,3 +32,59 @@ jobs:
         with:
           name: packages
           path: artifacts/*nupkg
+
+  # The npm package in npm/. A job of its own: the required check above stays `dotnet`.
+  node:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: npm
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q '"homepage": "https://docs.masonlab.one/packages/test-shards/"' package.json || { echo "::error::homepage in npm/package.json must be https://docs.masonlab.one/packages/test-shards/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/test-shards/" README.md || { echo "::error::npm/README.md must link https://docs.masonlab.one/packages/test-shards/"; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: npm/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      # Includes the end-to-end tests: sample projects run in three shards through Vitest, Jest and Playwright (no
+      # browser needed), and each test file must run exactly once.
+      - run: npm test
+      - run: npm run api
+      - run: npm run lint:package
+      - run: mkdir -p artifacts && npm pack --pack-destination artifacts
+      - name: The packed package installs and runs
+        run: |
+          consumer="$RUNNER_TEMP/consumer"
+          mkdir -p "$consumer" && (cd "$consumer" && npm init -y > /dev/null && npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/npm/artifacts/*.tgz)
+          "$consumer/node_modules/.bin/test-shards" --version
+          "$consumer/node_modules/.bin/test-shards" plan 'test/**/*.spec.ts' -i 1 -n 3 -f list
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: npm/artifacts/*.tgz
+
+  # The same tests on Windows: backslash paths, drive letters, and the runners' own path handling there.
+  node-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: npm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: npm/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
