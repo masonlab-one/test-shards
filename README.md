@@ -1,16 +1,30 @@
 <p align="center"><img src="https://raw.githubusercontent.com/masonlab-one/test-shards/main/assets/logo.png" alt="MasonLab" width="96"></p>
 
-# MasonLab.TestShards
+# MasonLab Test Shards
 
 [![CI](https://github.com/masonlab-one/test-shards/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/masonlab-one/test-shards/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/vpre/MasonLab.TestShards?label=NuGet)](https://www.nuget.org/packages/MasonLab.TestShards)
+[![npm](https://img.shields.io/npm/v/@masonlab/test-shards?label=npm)](https://www.npmjs.com/package/@masonlab/test-shards)
 [![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](https://github.com/masonlab-one/test-shards#licence)
 [![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/test-shards/)
 
-Split a .NET test suite across parallel CI jobs **by how long each test class took last time**, and get the test
-filter for each job. A `dotnet` tool plus a GitHub Action, with ready-made pipelines for GitLab CI, Azure Pipelines, CircleCI,
-Bitbucket Pipelines, Jenkins, Buildkite and TeamCity.
+Split a test suite across parallel CI jobs **by how long each part took last time**, and get the filter for each job.
+Two packages share the planner's rules (longest first by seconds, a catch-all last shard, plans every job computes on
+its own):
+
+| Package | For | Splits by | Get it |
+| --- | --- | --- | --- |
+| **MasonLab.TestShards** | .NET: xUnit, MSTest, NUnit on VSTest or Microsoft.Testing.Platform | Test class | `dotnet tool install MasonLab.TestShards` |
+| [**@masonlab/test-shards**](https://github.com/masonlab-one/test-shards/tree/main/npm#readme) | JavaScript and TypeScript: Vitest, Jest, Playwright, Angular `ng test` | Test file | `npm install -D @masonlab/test-shards` |
+
+Each comes with a GitHub Action and ready-made pipelines for other CI systems. The rest of this page is about the .NET
+tool; the npm package has [its own README](https://github.com/masonlab-one/test-shards/tree/main/npm#readme).
+
+## .NET
+
+A `dotnet` tool plus a GitHub Action, with ready-made pipelines for GitLab CI, Azure Pipelines, CircleCI, Bitbucket
+Pipelines, Jenkins, Buildkite and TeamCity.
 
 ```text
 $ test-shards plan tests/Shop.Tests/bin/Release/net10.0/Shop.Tests.dll --shard 2 --total 4 --timings ci/test-timings.txt
@@ -137,8 +151,8 @@ $ test-shards plan Shop.Tests.dll --shard 1 --total 3 --timings ci/test-timings.
 
 ## Documentation
 
-Full guide, from install to every option: **<https://docs.masonlab.one/packages/test-shards/>** (source in
-[docs/](https://github.com/masonlab-one/test-shards/tree/main/docs)).
+Full guide, from install to every option, for both packages: **<https://docs.masonlab.one/packages/test-shards/>**
+(source in [docs/](https://github.com/masonlab-one/test-shards/tree/main/docs)).
 
 ## Licence
 

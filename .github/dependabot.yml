@@ -8,6 +8,21 @@ updates:
     groups:
       nuget:
         patterns: ["*"]
+  # The npm package in npm/: one pull request a week for every npm update (runners and tooling move together).
+  - package-ecosystem: npm
+    directory: /npm
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      # Type definitions follow the Node.js major CI and releases run on (24), so newer-Node APIs can't slip in.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # A TypeScript major moves once typescript-eslint and API Extractor support it, not on its own.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

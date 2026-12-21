@@ -73,3 +73,90 @@ jobs:
         with:
           name: test-timings
           path: test-timings.txt
+
+  # The npm package in npm/: its own tests in three shards through the action in npm/, with the package packed from
+  # this commit, then a check across the shards' reports that every test file ran exactly once.
+  node-shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: npm/package-lock.json
+      - name: Pack the package from this commit
+        working-directory: npm
+        run: |
+          npm ci
+          npm run build
+          mkdir -p "$RUNNER_TEMP/packages"
+          npm pack --pack-destination "$RUNNER_TEMP/packages"
+          mv "$RUNNER_TEMP"/packages/*.tgz "$RUNNER_TEMP/packages/test-shards.tgz"
+      - id: shard
+        uses: ./npm
+        with:
+          working-directory: npm
+          patterns: test/**/*.spec.ts
+          shard: ${{ matrix.shard }}
+          total: 3
+          timings: ../.github/npm-test-timings.json
+          package: ${{ runner.temp }}/packages/test-shards.tgz
+      - name: Test shard ${{ matrix.shard }} (${{ steps.shard.outputs.count }} files, about ${{ steps.shard.outputs.seconds }} s)
+        working-directory: npm
+        env:
+          ARGS: ${{ steps.shard.outputs.args }}
+          REPORT: ${{ github.workspace }}/reports/node-shard-${{ matrix.shard }}.json
+        run: eval "npx vitest run --reporter=default --reporter=json --outputFile.json=\"\$REPORT\" $ARGS"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: node-reports-${{ matrix.shard }}
+          path: reports/node-shard-*.json
+
+  node-check:
+    needs: node-shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: npm/package-lock.json
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: node-reports-*
+          merge-multiple: true
+          path: reports
+      - name: Every test file ran on exactly one shard
+        working-directory: npm
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const ran = fs.readdirSync("../reports").filter((f) => f.endsWith(".json"))
+              .flatMap((f) => JSON.parse(fs.readFileSync(path.join("../reports", f), "utf8")).testResults)
+              .map((r) => path.relative(process.cwd(), r.name).replaceAll(path.sep, "/")).sort();
+            const expected = fs.globSync("test/**/*.spec.ts").map((f) => f.replaceAll(path.sep, "/")).sort();
+            const twice = ran.filter((f, i) => ran.indexOf(f) !== i);
+            if (twice.length > 0 || JSON.stringify(ran) !== JSON.stringify(expected)) {
+              console.log("::error::Ran " + JSON.stringify(ran) + ", expected each of " + JSON.stringify(expected) + " once");
+              process.exit(1);
+            }
+            console.log(ran.length + " test files, each on one shard");
+          '
+      - name: Refreshed timings
+        working-directory: npm
+        run: |
+          npm ci
+          npm run build
+          node dist/bin.js learn ../reports/node-shard-*.json --previous ../.github/npm-test-timings.json -o ../npm-test-timings.json
+          cat ../npm-test-timings.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-test-timings
+          path: npm-test-timings.json

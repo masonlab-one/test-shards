@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="13" failures="0" errors="0" time="1.268">
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:19" time="0.361" tests="1">
+    <testcase classname=" runs extra/late" name=" runs extra/late" time="0.015" file="extra/late.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:19" time="0.377" tests="1">
+    <testcase classname=" runs (group)/page" name=" runs (group)/page" time="0.065" file="(group)/page.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.091" tests="1">
+    <testcase classname=" runs with space" name=" runs with space" time="0.071" file="with space.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.437" tests="1">
+    <testcase classname=" runs deep/nested/dir/c" name=" runs deep/nested/dir/c" time="0.107" file="deep/nested/dir/c.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.132" tests="1">
+    <testcase classname=" runs cost$" name=" runs cost$" time="0.111" file="cost$.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.064" tests="1">
+    <testcase classname=" runs sub/a" name=" runs sub/a" time="0.041" file="sub/a.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.425" tests="1">
+    <testcase classname=" runs slow-two" name=" runs slow-two" time="0.402" file="slow-two.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.113" tests="1">
+    <testcase classname=" runs Upper" name=" runs Upper" time="0.092" file="Upper.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.426" tests="1">
+    <testcase classname=" runs slow-one" name=" runs slow-one" time="0.402" file="slow-one.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.077" tests="1">
+    <testcase classname=" runs [id]" name=" runs [id]" time="0.051" file="[id].test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.1" tests="1">
+    <testcase classname=" runs a+b" name=" runs a+b" time="0.081" file="a+b.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.039" tests="1">
+    <testcase classname=" runs a" name=" runs a" time="0.021" file="a.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T04:12:20" time="0.05" tests="1">
+    <testcase classname=" runs ba" name=" runs ba" time="0.031" file="ba.test.js">
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,54 @@
+<testsuites id="" name="" tests="13" failures="0" skipped="0" errors="0" time="1.501291">
+<testsuite name="(group)/page.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.063" errors="0">
+<testcase name="runs (group)/page" classname="(group)/page.spec.js" time="0.063">
+</testcase>
+</testsuite>
+<testsuite name="[id].spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.052" errors="0">
+<testcase name="runs [id]" classname="[id].spec.js" time="0.052">
+</testcase>
+</testsuite>
+<testsuite name="a.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.022" errors="0">
+<testcase name="runs a" classname="a.spec.js" time="0.022">
+</testcase>
+</testsuite>
+<testsuite name="a+b.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.081" errors="0">
+<testcase name="runs a+b" classname="a+b.spec.js" time="0.081">
+</testcase>
+</testsuite>
+<testsuite name="ba.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.031" errors="0">
+<testcase name="runs ba" classname="ba.spec.js" time="0.031">
+</testcase>
+</testsuite>
+<testsuite name="cost$.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.111" errors="0">
+<testcase name="runs cost$" classname="cost$.spec.js" time="0.111">
+</testcase>
+</testsuite>
+<testsuite name="deep/nested/dir/c.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.101" errors="0">
+<testcase name="runs deep/nested/dir/c" classname="deep/nested/dir/c.spec.js" time="0.101">
+</testcase>
+</testsuite>
+<testsuite name="extra/late.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.011" errors="0">
+<testcase name="runs extra/late" classname="extra/late.spec.js" time="0.011">
+</testcase>
+</testsuite>
+<testsuite name="slow-one.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.401" errors="0">
+<testcase name="runs slow-one" classname="slow-one.spec.js" time="0.401">
+</testcase>
+</testsuite>
+<testsuite name="slow-two.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.401" errors="0">
+<testcase name="runs slow-two" classname="slow-two.spec.js" time="0.401">
+</testcase>
+</testsuite>
+<testsuite name="sub/a.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.04" errors="0">
+<testcase name="runs sub/a" classname="sub/a.spec.js" time="0.04">
+</testcase>
+</testsuite>
+<testsuite name="Upper.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.091" errors="0">
+<testcase name="runs Upper" classname="Upper.spec.js" time="0.091">
+</testcase>
+</testsuite>
+<testsuite name="with space.spec.js" timestamp="2026-12-21T04:12:21.876Z" hostname="" tests="1" failures="0" skipped="0" time="0.071" errors="0">
+<testcase name="runs with space" classname="with space.spec.js" time="0.071">
+</testcase>
+</testsuite>
+</testsuites>

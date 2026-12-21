@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="13" failures="0" errors="0" time="1.511653562">
+    <testsuite name="(group)/page.test.mjs" timestamp="2026-12-21T04:12:19.363Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.064733482">
+        <testcase classname="(group)/page.test.mjs" name="runs (group)/page" time="0.062800377">
+        </testcase>
+    </testsuite>
+    <testsuite name="Upper.test.mjs" timestamp="2026-12-21T04:12:19.365Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.093731933">
+        <testcase classname="Upper.test.mjs" name="runs Upper" time="0.092484098">
+        </testcase>
+    </testsuite>
+    <testsuite name="[id].test.mjs" timestamp="2026-12-21T04:12:19.366Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.055795883">
+        <testcase classname="[id].test.mjs" name="runs [id]" time="0.051259391">
+        </testcase>
+    </testsuite>
+    <testsuite name="a+b.test.mjs" timestamp="2026-12-21T04:12:19.366Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.083291061">
+        <testcase classname="a+b.test.mjs" name="runs a+b" time="0.082014646">
+        </testcase>
+    </testsuite>
+    <testsuite name="a.test.mjs" timestamp="2026-12-21T04:12:19.367Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.023095738">
+        <testcase classname="a.test.mjs" name="runs a" time="0.021910803">
+        </testcase>
+    </testsuite>
+    <testsuite name="ba.test.mjs" timestamp="2026-12-21T04:12:19.369Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.033236299">
+        <testcase classname="ba.test.mjs" name="runs ba" time="0.031447756">
+        </testcase>
+    </testsuite>
+    <testsuite name="cost$.test.mjs" timestamp="2026-12-21T04:12:19.369Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.113741165">
+        <testcase classname="cost$.test.mjs" name="runs cost$" time="0.111991888">
+        </testcase>
+    </testsuite>
+    <testsuite name="deep/nested/dir/c.test.mjs" timestamp="2026-12-21T04:12:19.369Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.104054492">
+        <testcase classname="deep/nested/dir/c.test.mjs" name="runs deep/nested/dir/c" time="0.102237966">
+        </testcase>
+    </testsuite>
+    <testsuite name="extra/late.test.mjs" timestamp="2026-12-21T04:12:19.370Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.013928992">
+        <testcase classname="extra/late.test.mjs" name="runs extra/late" time="0.012333755">
+        </testcase>
+    </testsuite>
+    <testsuite name="slow-one.test.mjs" timestamp="2026-12-21T04:12:19.370Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.40492403">
+        <testcase classname="slow-one.test.mjs" name="runs slow-one" time="0.402894449">
+        </testcase>
+    </testsuite>
+    <testsuite name="slow-two.test.mjs" timestamp="2026-12-21T04:12:19.371Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.404163975">
+        <testcase classname="slow-two.test.mjs" name="runs slow-two" time="0.402342289">
+        </testcase>
+    </testsuite>
+    <testsuite name="sub/a.test.mjs" timestamp="2026-12-21T04:12:19.371Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.043362242">
+        <testcase classname="sub/a.test.mjs" name="runs sub/a" time="0.041913665">
+        </testcase>
+    </testsuite>
+    <testsuite name="with space.test.mjs" timestamp="2026-12-21T04:12:19.371Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.07359427">
+        <testcase classname="with space.test.mjs" name="runs with space" time="0.072112779">
+        </testcase>
+    </testsuite>
+</testsuites>
