@@ -9,7 +9,9 @@ major version. npm releases are tagged `npm-vX.Y.Z`.
 
 ## [Unreleased]
 
-First release, planned as 0.1.0.
+## [0.1.0] - 2026-12-21
+
+First release.
 
 ### Added
 
@@ -34,4 +36,5 @@ First release, planned as 0.1.0.
   `count`, `seconds` and `catch-all` outputs.
 - ES module with types, no runtime dependencies, Node.js 22.17 or later. Published with npm provenance.
 
-[Unreleased]: https://github.com/masonlab-one/test-shards/commits/main/npm
+[Unreleased]: https://github.com/masonlab-one/test-shards/compare/npm-v0.1.0...HEAD
+[0.1.0]: https://github.com/masonlab-one/test-shards/releases/tag/npm-v0.1.0
