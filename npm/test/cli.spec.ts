@@ -199,7 +199,10 @@ describe('test-shards plan', () => {
   it('shows help and the version', () => {
     expect(run(tmpdir(), '--help').stdout).toContain('Usage: test-shards <command> [options]');
     expect(run(tmpdir()).code).toBe(2);
-    expect(run(tmpdir(), '--version').stdout).toBe('0.1.0\n');
+    const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+      version: string;
+    };
+    expect(run(tmpdir(), '--version').stdout).toBe(`${version}\n`);
   });
 });
 
