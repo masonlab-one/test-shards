@@ -75,7 +75,7 @@ sequenceDiagram
     M->>GH: Squash-merge
     M->>GH: Create release with tag npm-vX.Y.Z on main
     GH->>RW: push tag npm-v*
-    RW->>RW: Fail unless the tag is on main and matches npm/package.json
+    RW->>RW: Fail unless the tag is on main, matches npm/package.json<br/>and has a section in npm/CHANGELOG.md
     RW->>RW: npm ci, lint, build, test, API report, package lint
     RW-->>M: Waits for "npm" environment approval
     M->>RW: Approve
