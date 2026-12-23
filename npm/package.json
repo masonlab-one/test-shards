@@ -1,6 +1,6 @@
 {
   "name": "@masonlab/test-shards",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Split Vitest, Jest, Playwright and Angular ng test files across parallel CI jobs by how long each file took last time.",
   "keywords": [
     "test",
