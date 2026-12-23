@@ -7,6 +7,9 @@ This repository ships two packages with their own versions and tags:
 | `MasonLab.TestShards` (.NET tool, root `action.yml`) | nuget.org | `vX.Y.Z` | `release.yml` | `nuget` |
 | `@masonlab/test-shards` (`npm/`, `npm/action.yml`) | npm | `npm-vX.Y.Z` | `release-npm.yml` | `npm` |
 
+After either workflow has published, the `issues` workflow comments the version on the issues fixed in that tag and
+closes them: `area: dotnet` issues after a `v*` release, `area: npm` issues after an `npm-v*` one.
+
 ## .NET tool
 
 How a change reaches nuget.org. No API key is stored anywhere; publishing uses nuget.org trusted publishing.

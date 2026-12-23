@@ -13,6 +13,8 @@ Thanks for helping. A few rules keep the tool small and dependable:
    error messages are part of the behaviour: tests pin their exact text.
 5. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md` (the .NET tool) or `npm/CHANGELOG.md` (the npm
    package).
+6. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+   release with its fix is published, not at merge.
 
 No contributor licence agreement is needed: contributions are accepted under the project's MIT OR Apache-2.0 licence.
 
