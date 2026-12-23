@@ -1,6 +1,6 @@
 # npm reference
 
-_Step 9 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 10 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 Everything `@masonlab/test-shards` accepts and produces, in one place.
 
@@ -28,23 +28,32 @@ flowchart TD
 5. **Catch-all.** The last shard's arguments exclude the other shards' files instead of naming its own, so a test file
    the patterns missed, or added since, runs there, exactly once.
 
+With `--runner nx`, the items are Nx projects instead of files: every project that has `--target` (from
+`nx graph`), or the names given. Timings are found by exact name, nothing is joined, and `--first` projects are
+placed on shard 1 before step 4. See [Nx](nx.md).
+
 ## test-shards plan
 
 ```text
 test-shards plan [<pattern>...] --shard <k> --total <n> [--runner <runner>] [--dir <dir>] [--ignore <glob>]...
                  [--files-from <file>] [--timings <file>] [--seconds-per-file <s>] [--format <format>]
                  [--github-output <file>]
+test-shards plan [<project>...] --runner nx --shard <k> --total <n> [--target <target>] [--first <a,b>]...
+                 [--files-from <file>] [--timings <file>] [--seconds-per-file <s>] [--format <format>]
+                 [--github-output <file>]
 ```
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `<pattern>...` | the runner's default | Test file globs relative to `--dir`. Quote them so the shell doesn't expand them. |
+| `<pattern>...` | the runner's default | Test file globs relative to `--dir`. Quote them so the shell doesn't expand them. With `nx`, project names. |
 | `--shard`, `-i` | required | This shard, 1 to `--total`. |
 | `--total`, `-n` | required | Number of shards (1 to 1000). |
-| `--runner`, `-r` | `vitest` | `vitest`, `jest`, `playwright` or `angular` (`ng test`): the argument form and the default patterns. |
-| `--dir`, `-d` | the working folder | Folder to search; the paths printed stay relative to the working folder. |
-| `--ignore <glob>` | none | Leave out matching files (repeatable), relative to `--dir`. |
-| `--files-from <file>` | none | Split the files listed in the file (one per line, `#` comments) instead of searching. |
+| `--runner`, `-r` | `vitest` | `vitest`, `jest`, `playwright`, `angular` (`ng test`) or `nx` (`nx run-many`, split by project): the argument form and the default patterns. |
+| `--dir`, `-d` | the working folder | Folder to search; the paths printed stay relative to the working folder. Not with `nx`. |
+| `--ignore <glob>` | none | Leave out matching files (repeatable), relative to `--dir`. Not with `nx`. |
+| `--files-from <file>` | none | Split the files (with `nx`, projects) listed in the file (one per line, `#` comments) instead of searching. |
+| `--target <target>` | `test` | `nx` only: plan the projects that have this target. |
+| `--first <a,b>` | none | `nx` only: put these projects on shard 1 before balancing the rest (repeatable, or comma-separated). A name not in the plan is an error. |
 | `--timings`, `-t` | none | Timings file (below). |
 | `--seconds-per-file <s>` | the median | Estimate for a file with no timing. |
 | `--format`, `-f` | `args` | What to print (below). |
@@ -62,16 +71,17 @@ and `**/*.test.ts` (the `ng test` builder's default `include`; plan with `--dir`
 | `args`, Jest | `'(?:^\|/)src/a\.test\.ts$' ...` | `'^(?!.*(?:^\|/)(?:src/c\.test\.ts\|...)$)'` |
 | `args`, Playwright | `'(?:^\|[\\/])src[\\/]a\.test\.ts$' ...` | `'^(?!.*(?:^\|[\\/])(?:...)$)'` |
 | `args`, Angular | `--include src/app/a.spec.ts --include 'src/app/[[]id[]]/b.spec.ts' ...` | `--exclude src/app/c.spec.ts ...` |
+| `args`, Nx | `--projects=shop,ui` | `--exclude=admin,api` |
 | `files` | the shard's files, one per line | the files placed on it (not the catch-all exclusions) |
 | `list` | every file of every shard: `shard seconds file`, `*` after an estimate, then a summary per shard | same |
 | `json` | `shard`, `total`, `runner`, `catchAll`, `seconds`, `args` (array), `files` (path, seconds, measured), `excluded` | same |
 
 `args` is one line quoted for a POSIX shell: use it with `eval`. An empty shard prints the runner's
 pass-with-no-tests flag and a filter that matches nothing (for Angular, whose builder has no such flag,
-`--list-tests --include no-test-file-in-this-shard/`). A last shard with no planned files of its own also gets the
-pass-with-no-tests flag (not for Angular), so it passes when no unplanned file turns up. A single shard prints
-nothing (everything runs). `json`'s
-`args` is the same list unquoted, for scripts that start the runner themselves.
+`--list-tests --include no-test-file-in-this-shard/`; for Nx, `'--exclude=*'`, which runs no task). A last shard
+with no planned files of its own also gets the pass-with-no-tests flag (not for Angular or Nx), so it passes when no
+unplanned file turns up. A single shard prints nothing (everything runs). `json`'s `args` is the same list unquoted,
+for scripts that start the runner themselves.
 
 ## test-shards learn
 
@@ -86,19 +96,20 @@ test-shards learn <report>... [--previous <file>] [--output <file>] [--format js
 | `--output`, `-o` | standard output | Write the timings here. |
 | `--format`, `-f` | `json` | `json` or `text`. |
 | `--root <dir>` | the working folder | Absolute report paths inside it become relative. |
+| `--nx` | off | Sum the seconds per Nx project of the workspace at `--root` (the deepest project root holding each file), for `--runner nx`. Files outside every project are left out with a warning; none inside any project is an error. |
 
 ## Timings file
 
-A JSON object of seconds per path, `{ "src/a.test.ts": 12.5 }`, or text with `seconds path` lines (`#` comments; the
-path is the rest of the line). Paths use `/`. Seconds are zero or more; `learn` writes at most three decimals, slowest
-first.
+A JSON object of seconds per path (with `nx`, per project name), `{ "src/a.test.ts": 12.5 }`, or text with
+`seconds path` lines (`#` comments; the path is the rest of the line). Paths use `/`. Seconds are zero or more;
+`learn` writes at most three decimals, slowest first.
 
 ## Exit codes
 
 | Code | Meaning |
 | --- | --- |
 | 0 | Done. |
-| 1 | An expected failure: a missing timings file or report, a malformed report, no test file found. |
+| 1 | An expected failure: a missing timings file or report, a malformed report, no test file found; for Nx, no `nx` package, no project with the target, or a `--first` project not in the plan. |
 | 2 | A usage error: a missing or unknown option, a value out of range. |
 
 Messages go to standard error and start with `test-shards:`.
@@ -129,10 +140,12 @@ later.
 
 | Input | Default | Effect |
 | --- | --- | --- |
-| `runner` | `vitest` | `vitest`, `jest`, `playwright` or `angular`. |
+| `runner` | `vitest` | `vitest`, `jest`, `playwright`, `angular` or `nx`. |
 | `shard` | required | This job's shard, from 1. |
 | `total` | required | Number of shards. |
-| `patterns` | the runner's default | Globs, separated by spaces or new lines. |
+| `patterns` | the runner's default | Globs (with `nx`, project names), separated by spaces or new lines. |
+| `target` | `''` (`test`) | `nx` only: the target the shards run. |
+| `first` | `''` | `nx` only: projects for shard 1, separated by spaces, commas or new lines. |
 | `dir` | `''` | Folder to search, relative to `working-directory`. |
 | `ignore` | `''` | Globs to leave out, separated by spaces or new lines. |
 | `timings` | `''` | Timings file; a missing file is a warning. |

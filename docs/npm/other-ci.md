@@ -1,6 +1,6 @@
 # Other CI systems with npm
 
-_Step 8 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 9 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 Every CI below can run N copies of a test job. The tool only needs two numbers per copy: which shard this is (counted
 from 1) and how many shards there are. Each example plans its shard, runs it with a JUnit report, and keeps the report

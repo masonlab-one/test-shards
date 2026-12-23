@@ -1,6 +1,6 @@
 # Angular
 
-_Step 5 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 5 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 Angular's `ng test` runs unit tests through the `@angular/build:unit-test` builder, with Vitest by default. The
 builder finds the test files itself and takes no Vitest file filters; it takes `--include` and `--exclude` globs
@@ -119,4 +119,4 @@ the default `--runner vitest`: see [Vitest](vitest.md).
 <!-- nav -->
 - Previous: [Playwright](playwright.md)
 - [Documentation home](../README.md)
-- Next: [Learn timings](learn-timings.md)
+- Next: [Nx](nx.md)

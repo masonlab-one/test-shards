@@ -12,11 +12,15 @@ import { Timings } from './timings.js';
  * Finds the test files, splits them by their timings and returns one shard: the programmatic form of
  * `test-shards plan`, for runner configs and scripts.
  *
- * @throws {@link TestShardsError} when `shard` or `total` is out of range, or the timings file is malformed.
+ * @throws {@link TestShardsError} when `shard` or `total` is out of range, the timings file is malformed, or `runner` is
+ * `nx`, whose projects only `test-shards plan --runner nx` splits.
  * @public
  */
 export function shardFiles(options: ShardFilesOptions): ShardSelection {
   const { shard, total } = options;
+  if (options.runner === 'nx') {
+    throw new TestShardsError("shardFiles splits test files; split Nx projects with 'test-shards plan --runner nx'.");
+  }
   const cwd = resolve(options.cwd ?? process.cwd());
   const files =
     options.files ??

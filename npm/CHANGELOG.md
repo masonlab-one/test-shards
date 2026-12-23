@@ -9,6 +9,17 @@ major version. npm releases are tagged `npm-vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- `--runner nx` splits Nx projects instead of test files: `plan` asks `nx graph` for every project that has
+  `--target` (`test` by default), or takes project names from the command line or `--files-from`, and prints
+  `--projects=...` for `nx run-many` on shards 1 to N-1 and `--exclude=...` on the last shard, so a project the plan
+  never saw still runs there. An empty shard prints `--exclude=*`, which runs no task.
+- `--first <a,b>` (with `--runner nx`) puts the named projects on shard 1 before the rest are balanced.
+- `learn --nx` sums report timings per Nx project (the deepest project root holding each file), and warns about
+  files outside every project.
+- Action inputs `target` and `first`; `runner: nx`.
+
 ## [0.1.0] - 2026-12-21
 
 First release.

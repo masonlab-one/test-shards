@@ -1,6 +1,6 @@
 # Vitest
 
-_Step 2 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 2 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 Vitest takes file filters as arguments: `vitest run src/cart.test.ts` runs the test files whose path contains
 `src/cart.test.ts`. The tool prints exactly those for shards 1 to N-1, and `--exclude` globs for the last shard.

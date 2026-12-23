@@ -16,7 +16,7 @@ its own):
 | Package | For | Splits by | Get it |
 | --- | --- | --- | --- |
 | **MasonLab.TestShards** | .NET: xUnit, MSTest, NUnit on VSTest or Microsoft.Testing.Platform | Test class | `dotnet tool install MasonLab.TestShards` |
-| [**@masonlab/test-shards**](https://github.com/masonlab-one/test-shards/tree/main/npm#readme) | JavaScript and TypeScript: Vitest, Jest, Playwright, Angular `ng test` | Test file | `npm install -D @masonlab/test-shards` |
+| [**@masonlab/test-shards**](https://github.com/masonlab-one/test-shards/tree/main/npm#readme) | JavaScript and TypeScript: Vitest, Jest, Playwright, Angular `ng test`; Nx `run-many` | Test file (Nx: project) | `npm install -D @masonlab/test-shards` |
 
 Each comes with a GitHub Action and ready-made pipelines for other CI systems. The rest of this page is about the .NET
 tool; the npm package has [its own README](https://github.com/masonlab-one/test-shards/tree/main/npm#readme).

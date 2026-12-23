@@ -18,7 +18,7 @@ export function planOutput(plan: ShardPlan, shard: number, runner: Runner, forma
         .map((file) => `${file.path}\n`)
         .join('');
     case 'list':
-      return list(plan);
+      return list(plan, runner === 'nx' ? ['project', 'projects'] : ['file', 'files']);
     case 'json':
       return `${JSON.stringify(
         {
@@ -41,14 +41,14 @@ export function planOutput(plan: ShardPlan, shard: number, runner: Runner, forma
   }
 }
 
-function list(plan: ShardPlan): string {
+function list(plan: ShardPlan, [one, many]: readonly [string, string]): string {
   const lines = plan.files.map(
     (file) => `${String(file.shard)} ${formatSeconds(file.seconds)}${file.measured ? '' : '*'} ${file.path}`,
   );
   for (let shard = 1; shard <= plan.total; shard++) {
     const count = plan.filesOn(shard).length;
     lines.push(
-      `# shard ${String(shard)}: ${formatSeconds(plan.secondsOn(shard))} s, ${String(count)} ${count === 1 ? 'file' : 'files'}` +
+      `# shard ${String(shard)}: ${formatSeconds(plan.secondsOn(shard))} s, ${String(count)} ${count === 1 ? one : many}` +
         (plan.isCatchAll(shard) ? ' (catch-all)' : ''),
     );
   }

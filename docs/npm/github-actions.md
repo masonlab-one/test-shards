@@ -1,6 +1,6 @@
 # GitHub Actions with npm
 
-_Step 7 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 8 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 The action `masonlab-one/test-shards/npm` runs `test-shards plan` with `npx`, prints the plan in a collapsed log group
 and sets the runner arguments as step outputs. It is a composite action that runs on Linux, macOS and Windows runners
@@ -94,6 +94,26 @@ For Angular's `ng test`, `runner: angular` and `dir: src` (the project's `source
 ```
 
 An empty shard writes no report ([Angular](angular.md#how-the-filters-stay-exact)).
+
+For an Nx workspace, `runner: nx` splits projects instead of files; `target` and `first` pass `--target` and
+`--first`:
+
+```yaml
+      - id: shard
+        uses: masonlab-one/test-shards/npm@npm-v0
+        with:
+          runner: nx
+          target: test
+          shard: ${{ matrix.shard }}
+          total: 4
+          timings: ci/test-timings.json
+      - name: Test
+        env:
+          ARGS: ${{ steps.shard.outputs.args }}
+        run: eval "npx nx run-many -t test $ARGS"
+```
+
+Learn its timings with `test-shards learn --nx` ([Nx](nx.md#timings-per-project)).
 
 ## Without the action
 

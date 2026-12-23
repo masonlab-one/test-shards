@@ -9,7 +9,8 @@
 [![Docs](https://img.shields.io/badge/docs-docs.masonlab.one-2563EB)](https://docs.masonlab.one/packages/test-shards/)
 
 Split a Vitest, Jest, Playwright or Angular (`ng test`) suite across parallel CI jobs **by how long each test file took
-last time**, and get the arguments that make the runner run just this job's files.
+last time**, and get the arguments that make the runner run just this job's files. In an Nx workspace, it can split
+projects for `nx run-many` instead.
 
 ```text
 $ npx test-shards plan --shard 1 --total 3 --timings ci/test-timings.json
@@ -106,6 +107,21 @@ eval "npx ng test --watch=false --reporters=default --reporters=junit --output-f
 `--exclude` on the command line replaces the test target's `exclude` option: if `angular.json` sets one, pass the same
 globs to `plan` as `--ignore` and to `ng test` as `--exclude`. See the
 [Angular guide](https://docs.masonlab.one/packages/test-shards/npm/angular/).
+
+## Nx
+
+In an Nx workspace, `--runner nx` splits projects instead of files: every project that has the target (`test` by
+default), balanced by seconds per project, as `nx run-many` arguments. The last shard excludes the others' projects,
+so a new project still runs.
+
+```sh
+ARGS=$(npx test-shards plan --runner nx --shard "$SHARD" --total 4 --timings ci/test-timings.json)
+eval "npx nx run-many -t test $ARGS"
+```
+
+`--target e2e` plans another target; `--first shop-e2e` puts a project on shard 1 before the rest are balanced.
+`test-shards learn --nx` sums report timings per project. See the
+[Nx guide](https://docs.masonlab.one/packages/test-shards/npm/nx/).
 
 ## GitHub Actions
 

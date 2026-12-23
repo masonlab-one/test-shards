@@ -1,5 +1,5 @@
 name: JavaScript test shards
-description: Split Vitest, Jest, Playwright or Angular ng test files across parallel jobs by past run time, and get this job's runner arguments.
+description: Split Vitest, Jest, Playwright or Angular ng test files, or Nx projects, across parallel jobs by past run time, and get this job's runner arguments.
 author: MasonLab
 branding:
   icon: grid
@@ -7,7 +7,9 @@ branding:
 
 inputs:
   runner:
-    description: vitest, jest, playwright or angular (ng test). Picks the argument form and the default test file patterns.
+    description: >-
+      vitest, jest, playwright, angular (ng test) or nx (nx run-many, split by project). Picks the argument form and
+      the default test file patterns.
     required: false
     default: vitest
   shard:
@@ -19,6 +21,17 @@ inputs:
   patterns:
     description: >-
       Test file globs relative to dir, separated by spaces or new lines. Empty uses the runner's default patterns.
+      For nx, project names instead; empty asks Nx for every project with the target.
+    required: false
+    default: ''
+  target:
+    description: For nx, the target the shards run. Only projects that have it are planned. Empty means test.
+    required: false
+    default: ''
+  first:
+    description: >-
+      For nx, projects to put on shard 1 before the rest are balanced (for example a slow one that must start early),
+      separated by spaces, commas or new lines.
     required: false
     default: ''
   dir:
@@ -59,10 +72,10 @@ outputs:
       and eval, for example: eval "npx vitest run $ARGS".
     value: ${{ steps.plan.outputs.args }}
   files:
-    description: The files placed on this shard, one per line.
+    description: The files (for nx, the projects) placed on this shard, one per line.
     value: ${{ steps.plan.outputs.files }}
   count:
-    description: Number of files placed on this shard.
+    description: Number of files (for nx, projects) placed on this shard.
     value: ${{ steps.plan.outputs.count }}
   seconds:
     description: Expected seconds of the files placed on this shard.
@@ -85,6 +98,8 @@ runs:
         PATTERNS: ${{ inputs.patterns }}
         DIR: ${{ inputs.dir }}
         IGNORE: ${{ inputs.ignore }}
+        TARGET: ${{ inputs.target }}
+        FIRST: ${{ inputs.first }}
         TIMINGS: ${{ inputs.timings }}
         SECONDS_PER_FILE: ${{ inputs.seconds-per-file }}
         VERSION: ${{ inputs.version }}
@@ -98,6 +113,8 @@ runs:
         for pattern in $PATTERNS; do args+=("$pattern"); done
         for glob in $IGNORE; do args+=(--ignore "$glob"); done
         set +f
+        for project in $FIRST; do args+=(--first "$project"); done
+        if [ -n "$TARGET" ]; then args+=(--target "$TARGET"); fi
         if [ -n "$DIR" ]; then args+=(--dir "$DIR"); fi
         if [ -n "$SECONDS_PER_FILE" ]; then args+=(--seconds-per-file "$SECONDS_PER_FILE"); fi
         if [ -n "$TIMINGS" ]; then

@@ -13,8 +13,8 @@ Commands:
   plan [<pattern>...]   Find test files, split them over --total shards and print one shard.
     -i, --shard <k>            This shard, 1 to --total. Required.
     -n, --total <n>            Number of shards, 1 to 1000. Required.
-    -r, --runner <runner>      vitest (default), jest, playwright or angular (ng test): the argument form and
-                               default patterns.
+    -r, --runner <runner>      vitest (default), jest, playwright, angular (ng test) or nx (nx run-many,
+                               whole projects): the argument form and default patterns.
     -d, --dir <dir>            Folder to search (for Playwright, its testDir). Default: the working folder.
         --ignore <glob>        Leave out matching files (repeatable). node_modules and .git are always left out.
         --files-from <file>    Split the files listed in <file>, one per line, instead of searching.
@@ -22,12 +22,15 @@ Commands:
         --seconds-per-file <s> Estimate for a file with no timing. Default: the median of the timed files, else 1.
     -f, --format <format>      args (default), files, list or json.
         --github-output <file> Also append GitHub Actions outputs to <file> (pass "$GITHUB_OUTPUT").
+        --target <target>      nx: split the projects that have this target. Default: test.
+        --first <a,b>          nx: put these projects on shard 1 (repeatable).
 
   learn <report>...     Sum seconds per test file from JUnit XML, Playwright JSON, Vitest JSON or Jest JSON reports.
     -p, --previous <file>      Earlier timings to merge with; newer values win. A missing file is fine.
     -o, --output <file>        Write here instead of standard output.
     -f, --format <format>      json (default) or text ('seconds path' lines).
         --root <dir>           Make absolute paths in reports relative to <dir>. Default: the working folder.
+        --nx                   Sum the seconds per Nx project of the workspace at --root, for --runner nx.
 
 Options:
   -h, --help     Show this help.
