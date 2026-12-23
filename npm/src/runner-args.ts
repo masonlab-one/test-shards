@@ -20,6 +20,10 @@ const nothing = '(?!)';
  * fails when no test file matches, `--list-tests` with an `--include` that matches nothing, so it lists no file and
  * exits without building or running anything.
  *
+ * For `nx` the plan holds Nx project names, and the arguments are for `nx run-many`: `--projects=a,b` on shards 1 to
+ * N-1, `--exclude=a,b` on the last shard (so a project added since the plan's project list was made still runs), and
+ * `--exclude=*` on an empty shard, which runs no task and succeeds.
+ *
  * @public
  */
 export function runnerArgs(plan: ShardPlan, shard: number, runner: Runner): string[] {
@@ -60,6 +64,11 @@ export function runnerArgs(plan: ShardPlan, shard: number, runner: Runner): stri
       return included.length === 0
         ? ['--list-tests', '--include', noTestFile]
         : included.flatMap((path) => ['--include', escapeGlobByClass(path)]);
+    case 'nx':
+      if (catchAll) {
+        return excluded.length === 0 ? [] : [`--exclude=${excluded.join(',')}`];
+      }
+      return included.length === 0 ? ['--exclude=*'] : [`--projects=${included.join(',')}`];
   }
 }
 

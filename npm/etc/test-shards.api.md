@@ -66,7 +66,7 @@ export interface PlaywrightShardOptions {
 }
 
 // @public
-export type Runner = 'vitest' | 'jest' | 'playwright' | 'angular';
+export type Runner = 'vitest' | 'jest' | 'playwright' | 'angular' | 'nx';
 
 // @public
 export function runnerArgs(plan: ShardPlan, shard: number, runner: Runner): string[];

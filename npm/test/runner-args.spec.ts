@@ -129,4 +129,18 @@ describe('shellLine', () => {
       "src/a.test.ts --exclude 'it'\\''s here.ts' '(?!)' 'a b'",
     );
   });
+
+  it('gives nx run-many the projects of a shard, and on the last shard --exclude for the others', () => {
+    const projects = planShards(['api', 'docs', 'web'], {
+      total: 4,
+      timings: new Timings({ web: 9, api: 5, docs: 1 }),
+    });
+
+    expect(runnerArgs(projects, 1, 'nx')).toEqual(['--projects=web']);
+    expect(runnerArgs(projects, 2, 'nx')).toEqual(['--projects=api']);
+    expect(runnerArgs(projects, 3, 'nx')).toEqual(['--projects=docs']);
+    expect(runnerArgs(projects, 4, 'nx')).toEqual(['--exclude=api,docs,web']);
+    expect(shellLine(runnerArgs(planShards(['api'], { total: 3 }), 2, 'nx'))).toBe("'--exclude=*'");
+    expect(runnerArgs(planShards(['api', 'web'], { total: 1 }), 1, 'nx')).toEqual([]);
+  });
 });

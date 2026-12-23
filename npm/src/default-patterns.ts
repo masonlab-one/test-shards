@@ -1,7 +1,8 @@
 import type { Runner } from './runner.js';
 
 /**
- * The test file patterns a runner uses when its config sets none, as globs relative to the folder searched.
+ * The test file patterns a runner uses when its config sets none, as globs relative to the folder searched. `nx` has
+ * none: it splits Nx projects, not files.
  *
  * @public
  */
@@ -15,5 +16,7 @@ export function defaultPatterns(runner: Runner): string[] {
       return ['**/*.@(spec|test).?(c|m)[jt]s?(x)'];
     case 'angular':
       return ['**/*.spec.ts', '**/*.test.ts'];
+    case 'nx':
+      return [];
   }
 }

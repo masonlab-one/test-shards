@@ -1,6 +1,6 @@
 # Jest
 
-_Step 3 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 3 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 Jest takes test path patterns as arguments: regular expressions matched against each test file's absolute path. The
 tool prints one escaped, end-anchored expression per file for shards 1 to N-1, and one expression that matches every

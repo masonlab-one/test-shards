@@ -1,6 +1,6 @@
 # Getting started with JavaScript and TypeScript
 
-_Step 1 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 1 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 Start here. This page takes a Vitest, Jest, Playwright or Angular (`ng test`) suite from one CI job to four balanced
 ones, and links each step to the page that explains it in depth.
@@ -54,7 +54,8 @@ eval "npx vitest run $ARGS"
 
 Shards 1 to 3 name their files. Shard 4, the last, names the files the others run and excludes them, so it also runs
 any test file the plan did not see. Each runner has its page: [Vitest](vitest.md), [Jest](jest.md),
-[Playwright](playwright.md), [Angular](angular.md).
+[Playwright](playwright.md), [Angular](angular.md). In an Nx workspace you can split projects instead of files:
+[Nx](nx.md).
 
 ## 4. Shard in CI
 

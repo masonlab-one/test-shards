@@ -1,6 +1,6 @@
 # Learn timings
 
-_Step 6 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 7 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 `test-shards learn` adds up seconds per test file from test reports and writes a timings file for `plan`.
 
@@ -76,6 +76,6 @@ with), so `cart.spec.ts` from a Playwright report still applies to `e2e/cart.spe
 ---
 
 <!-- nav -->
-- Previous: [Angular](angular.md)
+- Previous: [Nx](nx.md)
 - [Documentation home](../README.md)
 - Next: [GitHub Actions](github-actions.md)

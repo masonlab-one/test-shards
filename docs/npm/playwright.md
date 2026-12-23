@@ -1,6 +1,6 @@
 # Playwright
 
-_Step 4 of 9 in the [npm reading order](../README.md#npm-package-reading-order)._
+_Step 4 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
 Playwright Test can take a shard two ways: arguments on the command line, like Vitest and Jest, or a `testMatch` /
 `testIgnore` from `playwrightShard()` in `playwright.config.ts`.

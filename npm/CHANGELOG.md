@@ -9,6 +9,19 @@ major version. npm releases are tagged `npm-vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- `--runner nx` splits Nx projects instead of test files: `plan` asks `nx graph` for every project that has
+  `--target` (`test` by default), or takes project names from the command line or `--files-from`, and prints
+  `--projects=...` for `nx run-many` on shards 1 to N-1 and `--exclude=...` on the last shard, so a project the plan
+  never saw still runs there. An empty shard prints `--exclude=*`, which runs no task.
+- `--first <a,b>` (with `--runner nx`) puts the named projects on shard 1 before the rest are balanced.
+- `learn --nx` sums report timings per Nx project (the deepest project root holding each file), and warns about
+  files outside every project.
+- Action inputs `target` and `first`; `runner: nx`.
+
 ## [0.1.0] - 2026-12-21
 
 First release.
@@ -36,5 +49,6 @@ First release.
   `count`, `seconds` and `catch-all` outputs.
 - ES module with types, no runtime dependencies, Node.js 22.17 or later. Published with npm provenance.
 
-[Unreleased]: https://github.com/masonlab-one/test-shards/compare/npm-v0.1.0...HEAD
+[Unreleased]: https://github.com/masonlab-one/test-shards/compare/npm-v0.2.0...HEAD
+[0.2.0]: https://github.com/masonlab-one/test-shards/compare/npm-v0.1.0...npm-v0.2.0
 [0.1.0]: https://github.com/masonlab-one/test-shards/releases/tag/npm-v0.1.0

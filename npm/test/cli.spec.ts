@@ -174,7 +174,7 @@ describe('test-shards plan', () => {
     [
       ['plan', '-i', '1', '-n', '2', '-r', 'mocha'],
       2,
-      "test-shards: --runner must be one of vitest, jest, playwright, angular, not 'mocha'.",
+      "test-shards: --runner must be one of vitest, jest, playwright, angular, nx, not 'mocha'.",
     ],
     [
       ['plan', '-i', '1', '-n', '2', '--seconds-per-file', 'x'],
@@ -199,7 +199,10 @@ describe('test-shards plan', () => {
   it('shows help and the version', () => {
     expect(run(tmpdir(), '--help').stdout).toContain('Usage: test-shards <command> [options]');
     expect(run(tmpdir()).code).toBe(2);
-    expect(run(tmpdir(), '--version').stdout).toBe('0.1.0\n');
+    const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+      version: string;
+    };
+    expect(run(tmpdir(), '--version').stdout).toBe(`${version}\n`);
   });
 });
 
@@ -241,5 +244,104 @@ describe('test-shards learn', () => {
     const result = run(reports, 'learn', 'jest.xml', 'playwright.json', 'vitest.json', '--root', '/work/shop');
 
     expect(Object.keys(JSON.parse(result.stdout) as object)).toHaveLength(39);
+  });
+});
+
+/** An Nx workspace whose `nx` package only answers `nx graph --file=stdout`, with a notice before the graph. */
+function nxWorkspace(extra: Record<string, string> = {}): string {
+  const nodes = {
+    shop: { name: 'shop', data: { root: 'apps/shop', targets: { test: {}, build: {} } } },
+    'shop-e2e': { name: 'shop-e2e', data: { root: 'apps/shop-e2e', targets: { e2e: {} } } },
+    ui: { name: 'ui', data: { root: 'libs/ui/', targets: { test: {}, lint: {} } } },
+    tools: { name: 'tools', data: { root: 'tools', targets: { lint: {} } } },
+  };
+  return project({
+    'package.json': '{ "name": "workspace", "private": true }',
+    'node_modules/nx/package.json': '{ "name": "nx", "bin": { "nx": "./bin/nx.js" } }',
+    'node_modules/nx/bin/nx.js': `if (process.argv.slice(2).join(' ') !== 'graph --file=stdout') { process.exit(3); }
+console.log('NX   A notice before the graph');
+console.log(${JSON.stringify(JSON.stringify({ graph: { nodes, dependencies: {} } }))});`,
+    ...extra,
+  });
+}
+
+describe('test-shards plan --runner nx', () => {
+  it('splits the Nx projects that have the target', () => {
+    const cwd = nxWorkspace({ 't.json': '{ "shop": 50, "ui": 20 }' });
+
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '1', '-n', '2', '-t', 't.json').stdout).toBe('--projects=shop\n');
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '2', '-n', '2', '-t', 't.json').stdout).toBe('--exclude=shop\n');
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '1', '-n', '2', '-t', 't.json', '-f', 'list').stdout).toBe(
+      ['1 50.0 shop', '2 20.0 ui', '# shard 1: 50.0 s, 1 project', '# shard 2: 20.0 s, 1 project (catch-all)', ''].join(
+        '\n',
+      ),
+    );
+    expect(run(cwd, 'plan', '-r', 'nx', '--target', 'lint', '-i', '1', '-n', '3').stdout).toBe('--projects=tools\n');
+  });
+
+  it('puts --first projects on shard 1, and an empty shard runs no project', () => {
+    const cwd = nxWorkspace({ 't.json': '{ "shop": 50, "ui": 20 }' });
+
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '1', '-n', '2', '-t', 't.json', '--first', 'ui').stdout).toBe(
+      '--projects=ui\n',
+    );
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '1', '-n', '3', '-t', 't.json', '--first', 'shop,ui').stdout).toBe(
+      '--projects=shop,ui\n',
+    );
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '2', '-n', '3', '-t', 't.json', '--first', 'shop,ui').stdout).toBe(
+      "'--exclude=*'\n",
+    );
+  });
+
+  it('takes the projects from the command line or a file instead of asking Nx', () => {
+    const cwd = project({ 'projects.txt': 'web\n# comment\napi\n' });
+
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '2', '-n', '2', 'web', 'api').stdout).toBe('--exclude=api\n');
+    expect(run(cwd, 'plan', '-r', 'nx', '-i', '1', '-n', '2', '--files-from', 'projects.txt').stdout).toBe(
+      '--projects=api\n',
+    );
+  });
+
+  it('explains a missing nx package, a target no project has, and options for the other runner kind', () => {
+    expect(run(project({}), 'plan', '-r', 'nx', '-i', '1', '-n', '2')).toMatchObject({ code: 1 });
+    expect(run(project({}), 'plan', '-r', 'nx', '-i', '1', '-n', '2').stderr).toContain("No 'nx' package found");
+    expect(run(nxWorkspace(), 'plan', '-r', 'nx', '--target', 'deploy', '-i', '1', '-n', '2')).toEqual({
+      code: 1,
+      stdout: '',
+      stderr: "test-shards: No Nx project has a 'deploy' target.\n",
+    });
+    expect(run(nxWorkspace(), 'plan', '-r', 'nx', '-i', '1', '-n', '2', '--first', 'shopp').stderr).toBe(
+      "test-shards: Not in the plan, so it can't go first: shopp.\n",
+    );
+    expect(run(project({}), 'plan', '--target', 'test', '-i', '1', '-n', '2').code).toBe(2);
+    expect(run(project({}), 'plan', '-r', 'nx', '--dir', 'apps', '-i', '1', '-n', '2').code).toBe(2);
+  });
+});
+
+describe('test-shards learn --nx', () => {
+  it('sums the seconds per Nx project and reports files outside every project', () => {
+    const cwd = nxWorkspace({
+      'r.xml': `<testsuites><testsuite name="all">
+        <testcase name="a" file="apps/shop/src/cart.spec.ts" time="12"/>
+        <testcase name="b" file="apps/shop/src/search.spec.ts" time="3"/>
+        <testcase name="c" file="libs/ui/src/button.spec.ts" time="4"/>
+        <testcase name="d" file="scripts/check.spec.ts" time="1"/>
+      </testsuite></testsuites>`,
+    });
+
+    expect(run(cwd, 'learn', '--nx', 'r.xml')).toEqual({
+      code: 0,
+      stdout: '{\n  "shop": 15,\n  "ui": 4\n}\n',
+      stderr: 'test-shards: left out 1 file(s) outside every Nx project: scripts/check.spec.ts.\n',
+    });
+  });
+
+  it('fails when no file is inside a project root', () => {
+    const cwd = nxWorkspace({
+      'r.xml':
+        '<testsuites><testsuite name="s"><testcase name="a" file="src/cart.spec.ts" time="1"/></testsuite></testsuites>',
+    });
+
+    expect(run(cwd, 'learn', '--nx', 'r.xml')).toMatchObject({ code: 1, stdout: '' });
   });
 });

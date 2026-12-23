@@ -14,7 +14,7 @@ const created: string[] = [];
  * The runners installed here to run sample projects. Angular's `ng test` needs a whole Angular workspace, so its
  * arguments are covered by runner-args.spec.ts and checked against a real workspace by hand (see docs/npm/angular.md).
  */
-type SampleRunner = Exclude<Runner, 'angular'>;
+type SampleRunner = Exclude<Runner, 'angular' | 'nx'>;
 
 interface PlanJson {
   readonly args: string[];

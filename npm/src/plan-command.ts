@@ -4,10 +4,11 @@ import { parseArgs } from 'node:util';
 import { defaultPatterns } from './default-patterns.js';
 import { discoverFiles } from './discover-files.js';
 import { githubOutputs } from './github-outputs.js';
+import { nxProjects } from './nx-projects.js';
 import type { CliIo } from './cli-io.js';
 import type { PlanFormat } from './plan-format.js';
 import { planOutput } from './plan-output.js';
-import { planShards } from './plan-shards.js';
+import { planUnits } from './plan-units.js';
 import { runners } from './runners.js';
 import { TestShardsError } from './test-shards-error.js';
 import { Timings } from './timings.js';
@@ -17,7 +18,10 @@ import { wholeNumberOption } from './whole-number-option.js';
 
 const formats: readonly PlanFormat[] = ['args', 'files', 'list', 'json'];
 
-/** `test-shards plan`: finds the test files, splits them and prints one shard. */
+/**
+ * `test-shards plan`: finds the test files (or, with `--runner nx`, the Nx projects that have `--target`), splits
+ * them and prints one shard.
+ */
 export function planCommand(args: readonly string[], io: CliIo): void {
   const { values, positionals } = parseArgs({
     args: [...args],
@@ -34,6 +38,8 @@ export function planCommand(args: readonly string[], io: CliIo): void {
       'seconds-per-file': { type: 'string' },
       format: { type: 'string', short: 'f', default: 'args' },
       'github-output': { type: 'string' },
+      target: { type: 'string' },
+      first: { type: 'string', multiple: true },
     },
   });
   const total = wholeNumberOption(values.total, '--total', 1, 1000);
@@ -47,8 +53,19 @@ export function planCommand(args: readonly string[], io: CliIo): void {
     );
   }
 
-  const files =
-    values['files-from'] === undefined
+  const nx = runner === 'nx';
+  if (nx && (values.dir !== undefined || values.ignore !== undefined)) {
+    throw new UsageError('--dir and --ignore are for test files; --runner nx splits Nx projects.');
+  }
+  if (!nx && (values.target !== undefined || values.first !== undefined)) {
+    throw new UsageError('--target and --first are for --runner nx.');
+  }
+  const target = values.target ?? 'test';
+  const first = (values.first ?? []).flatMap((names) => names.split(',')).map((name) => name.trim());
+
+  const units = nx
+    ? projectNames(positionals, values['files-from'], target, io.cwd)
+    : values['files-from'] === undefined
       ? discoverFiles({
           patterns: positionals.length > 0 ? positionals : defaultPatterns(runner),
           ignore: values.ignore,
@@ -56,18 +73,37 @@ export function planCommand(args: readonly string[], io: CliIo): void {
           cwd: io.cwd,
         })
       : readFileList(resolve(io.cwd, values['files-from']));
-  if (files.length === 0) {
+  if (units.length === 0) {
     throw new TestShardsError(
-      `No test file matches ${(positionals.length > 0 ? positionals : defaultPatterns(runner)).join(', ')}` +
-        `${values.dir === undefined ? '' : ` in '${values.dir}'`}.`,
+      nx
+        ? `No Nx project has a '${target}' target.`
+        : `No test file matches ${(positionals.length > 0 ? positionals : defaultPatterns(runner)).join(', ')}` +
+            `${values.dir === undefined ? '' : ` in '${values.dir}'`}.`,
     );
   }
   const timings = values.timings === undefined ? undefined : Timings.read(resolve(io.cwd, values.timings));
-  const plan = planShards(files, { total, timings, secondsPerFile });
+  const plan = planUnits(
+    units,
+    { total, timings, secondsPerFile },
+    { first: first.filter((name) => name.length > 0), groupContained: !nx, exactNames: nx },
+  );
   io.stdout(planOutput(plan, shard, runner, format));
   if (values['github-output'] !== undefined) {
     appendFileSync(resolve(io.cwd, values['github-output']), githubOutputs(plan, shard, runner));
   }
+}
+
+/** The projects to split: named on the command line, listed in a file, or every project that has `target`. */
+function projectNames(positionals: readonly string[], filesFrom: string | undefined, target: string, cwd: string) {
+  if (positionals.length > 0) {
+    return [...positionals];
+  }
+  if (filesFrom !== undefined) {
+    return readFileList(resolve(cwd, filesFrom));
+  }
+  return nxProjects(cwd)
+    .filter((project) => project.targets.includes(target))
+    .map((project) => project.name);
 }
 
 function readFileList(path: string): string[] {

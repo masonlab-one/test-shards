@@ -39,10 +39,11 @@ previous and next page in this order.
 | 3 | [Jest](npm/jest.md) | Path expressions, where to put them, `jest-junit` file names. |
 | 4 | [Playwright](npm/playwright.md) | `playwrightShard()` in the config, or arguments on the command line; projects. |
 | 5 | [Angular](npm/angular.md) | `ng test` with `--include` and `--exclude`, escaped globs, one project at a time. |
-| 6 | [Learn timings](npm/learn-timings.md) | Seconds per file from JUnit and JSON reports, and keeping them fresh. |
-| 7 | [GitHub Actions](npm/github-actions.md) | The npm action, a matrix, and a job that refreshes timings. |
-| 8 | [Other CI systems](npm/other-ci.md) | GitLab CI, CircleCI, Azure Pipelines, Bitbucket, Buildkite, Jenkins, TeamCity. |
-| 9 | [Reference](npm/reference.md) | How the plan is made, every option, format, API export, action input and output. |
+| 6 | [Nx](npm/nx.md) | Split Nx projects for `nx run-many`, `--first`, and timings per project. |
+| 7 | [Learn timings](npm/learn-timings.md) | Seconds per file from JUnit and JSON reports, and keeping them fresh. |
+| 8 | [GitHub Actions](npm/github-actions.md) | The npm action, a matrix, and a job that refreshes timings. |
+| 9 | [Other CI systems](npm/other-ci.md) | GitLab CI, CircleCI, Azure Pipelines, Bitbucket, Buildkite, Jenkins, TeamCity. |
+| 10 | [Reference](npm/reference.md) | How the plan is made, every option, format, API export, action input and output. |
 
 ## Terms
 

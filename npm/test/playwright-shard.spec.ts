@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { playwrightShard } from '../src/playwright-shard.js';
 import { shardFiles } from '../src/shard-files.js';
+import { TestShardsError } from '../src/test-shards-error.js';
 import { Timings } from '../src/timings.js';
 
 function project(paths: string[]): string {
@@ -86,5 +87,11 @@ describe('shardFiles', () => {
       'a.test.ts',
       'b.test.ts',
     ]);
+  });
+
+  it('refuses the nx runner, whose projects only the command line splits', () => {
+    expect(() => shardFiles({ shard: 1, total: 2, runner: 'nx', files: ['a.test.ts'] })).toThrow(
+      new TestShardsError("shardFiles splits test files; split Nx projects with 'test-shards plan --runner nx'."),
+    );
   });
 });
