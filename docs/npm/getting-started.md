@@ -76,4 +76,4 @@ Pass `--timings ci/test-timings.json` to `plan` from then on. Details: [Learn ti
 
 <!-- nav -->
 - [Documentation home](../README.md)
-- Next: [Vitest](vitest.md)
+- Next: [Use Vitest](vitest.md)

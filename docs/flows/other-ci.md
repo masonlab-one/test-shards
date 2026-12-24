@@ -1,4 +1,4 @@
-# Other CI systems
+# Run on other CI systems
 
 _Step 6 of 8 in the [reading order](../README.md#reading-order)._
 
@@ -338,6 +338,6 @@ whatever the plan missed, so stale timings make shards uneven but never skip a t
 ---
 
 <!-- nav -->
-- Previous: [GitLab CI](gitlab-ci.md)
+- Previous: [Run on GitLab CI](gitlab-ci.md)
 - [Documentation home](../README.md)
 - Next: [Reference](../reference.md)

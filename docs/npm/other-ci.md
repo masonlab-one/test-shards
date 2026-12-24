@@ -1,4 +1,4 @@
-# Other CI systems with npm
+# Run on other CI systems with npm
 
 _Step 9 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
@@ -157,6 +157,6 @@ each shard's JUnit report (Jenkins: `junit 'reports/*.xml'`; TeamCity: the XML r
 ---
 
 <!-- nav -->
-- Previous: [GitHub Actions](github-actions.md)
+- Previous: [Run on GitHub Actions with npm](github-actions.md)
 - [Documentation home](../README.md)
 - Next: [Reference](reference.md)

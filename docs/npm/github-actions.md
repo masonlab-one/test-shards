@@ -1,4 +1,4 @@
-# GitHub Actions with npm
+# Run on GitHub Actions with npm
 
 _Step 8 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
@@ -169,4 +169,4 @@ action's own tag `npm-v0` moves with each 0.x release.
 <!-- nav -->
 - Previous: [Learn timings](learn-timings.md)
 - [Documentation home](../README.md)
-- Next: [Other CI systems](other-ci.md)
+- Next: [Run on other CI systems with npm](other-ci.md)

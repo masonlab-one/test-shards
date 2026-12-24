@@ -1,4 +1,4 @@
-# Vitest
+# Use Vitest
 
 _Step 2 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
@@ -80,4 +80,4 @@ that. The two don't combine: use one or the other.
 <!-- nav -->
 - Previous: [Getting started](getting-started.md)
 - [Documentation home](../README.md)
-- Next: [Jest](jest.md)
+- Next: [Use Jest](jest.md)

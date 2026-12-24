@@ -1,4 +1,4 @@
-# GitLab CI
+# Run on GitLab CI
 
 _Step 5 of 8 in the [reading order](../README.md#reading-order)._
 
@@ -73,6 +73,6 @@ Azure Pipelines, CircleCI, Bitbucket Pipelines, Jenkins, Buildkite and TeamCity:
 ---
 
 <!-- nav -->
-- Previous: [GitHub Actions](github-actions.md)
+- Previous: [Run on GitHub Actions](github-actions.md)
 - [Documentation home](../README.md)
-- Next: [Other CI systems](other-ci.md)
+- Next: [Run on other CI systems](other-ci.md)

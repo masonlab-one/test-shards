@@ -76,6 +76,6 @@ with), so `cart.spec.ts` from a Playwright report still applies to `e2e/cart.spe
 ---
 
 <!-- nav -->
-- Previous: [Nx](nx.md)
+- Previous: [Use Nx](nx.md)
 - [Documentation home](../README.md)
-- Next: [GitHub Actions](github-actions.md)
+- Next: [Run on GitHub Actions with npm](github-actions.md)
