@@ -1,4 +1,4 @@
-# GitHub Actions
+# Run on GitHub Actions
 
 _Step 4 of 8 in the [reading order](../README.md#reading-order)._
 
@@ -113,4 +113,4 @@ See the [Reference](../reference.md#github-action). Pin a tool version with `ver
 <!-- nav -->
 - Previous: [Learn timings](learn-timings.md)
 - [Documentation home](../README.md)
-- Next: [GitLab CI](gitlab-ci.md)
+- Next: [Run on GitLab CI](gitlab-ci.md)

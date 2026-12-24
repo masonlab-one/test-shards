@@ -167,5 +167,5 @@ Outputs: `args` (one bash-quoted line, for `eval`), `files` (one per line), `cou
 ---
 
 <!-- nav -->
-- Previous: [Other CI systems](other-ci.md)
+- Previous: [Run on other CI systems with npm](other-ci.md)
 - [Documentation home](../README.md)

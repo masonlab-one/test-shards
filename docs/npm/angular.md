@@ -1,4 +1,4 @@
-# Angular
+# Use Angular
 
 _Step 5 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
@@ -117,6 +117,6 @@ the default `--runner vitest`: see [Vitest](vitest.md).
 ---
 
 <!-- nav -->
-- Previous: [Playwright](playwright.md)
+- Previous: [Use Playwright](playwright.md)
 - [Documentation home](../README.md)
-- Next: [Nx](nx.md)
+- Next: [Use Nx](nx.md)

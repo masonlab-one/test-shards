@@ -1,4 +1,4 @@
-# Jest
+# Use Jest
 
 _Step 3 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
@@ -66,6 +66,6 @@ Jest's built-in `--shard=k/n` splits files by a hash of their paths, not by time
 ---
 
 <!-- nav -->
-- Previous: [Vitest](vitest.md)
+- Previous: [Use Vitest](vitest.md)
 - [Documentation home](../README.md)
-- Next: [Playwright](playwright.md)
+- Next: [Use Playwright](playwright.md)

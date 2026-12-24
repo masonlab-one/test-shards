@@ -71,4 +71,4 @@ then.
 <!-- nav -->
 - Previous: [Plan a shard](plan-a-shard.md)
 - [Documentation home](../README.md)
-- Next: [GitHub Actions](github-actions.md)
+- Next: [Run on GitHub Actions](github-actions.md)

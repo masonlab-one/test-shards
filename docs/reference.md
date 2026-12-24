@@ -104,6 +104,6 @@ or a JSON object: `{ "Shop.Tests.Checkout.PaymentTests": 51.4 }`. A name may lea
 ---
 
 <!-- nav -->
-- Previous: [Other CI systems](flows/other-ci.md)
+- Previous: [Run on other CI systems](flows/other-ci.md)
 - [Documentation home](README.md)
 - Next: [Troubleshooting and FAQ](troubleshooting.md)

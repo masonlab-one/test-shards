@@ -1,4 +1,4 @@
-# Nx
+# Use Nx
 
 _Step 6 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
@@ -117,6 +117,6 @@ The action's `target` and `first` inputs pass `--target` and `--first`. See [Git
 ---
 
 <!-- nav -->
-- Previous: [Angular](angular.md)
+- Previous: [Use Angular](angular.md)
 - [Documentation home](../README.md)
 - Next: [Learn timings](learn-timings.md)

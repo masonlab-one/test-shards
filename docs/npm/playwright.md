@@ -1,4 +1,4 @@
-# Playwright
+# Use Playwright
 
 _Step 4 of 10 in the [npm reading order](../README.md#npm-package-reading-order)._
 
@@ -86,6 +86,6 @@ and another seconds. Use one or the other.
 ---
 
 <!-- nav -->
-- Previous: [Jest](jest.md)
+- Previous: [Use Jest](jest.md)
 - [Documentation home](../README.md)
-- Next: [Angular](angular.md)
+- Next: [Use Angular](angular.md)
